@@ -1,11 +1,10 @@
 package geometry;
 
-public class Rectangle {
+public class Rectangle extends Shape{
 
 	private Point upperLeft;
 	private int width;
 	private int height;
-	private boolean selected;
 
 	public Rectangle() {
 
@@ -29,10 +28,10 @@ public class Rectangle {
 	public int circuference() {
 		return 2 * height + 2 * width;
 	}
-
+	
+	@Override
 	public boolean contains(int x, int y) {
-		return (x >= upperLeft.get(X) && x <= upperLeft.get(X) + width)
-				&& (y >= upperLeft.get(Y) && y <= upperLeft.get(Y) + height);
+		return (x >= upperLeft.get(X) && x <= upperLeft.get(X) + width) && (y >= upperLeft.get(Y) && y <= upperLeft.get(Y) + height);
 
 	}
 
@@ -65,12 +64,27 @@ public class Rectangle {
 		this.height = height;
 	}
 
-	public boolean isSelected() {
-		return selected;
+	@Override
+	public void moveTo(int x, int y) {
+		upperLeft.moveTo(x,  y);
+		
 	}
 
-	public void setSelected(boolean selected) {
-		this.selected = selected;
+	@Override
+	public void moveBy(int byX, int byY) {
+		upperLeft.moveBy(byX,  byY);
+	}
+
+	@Override
+	public boolean containts(int x, int y) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public int compareTo(Shape o) {
+		if(o  instanceof Line) {area}
+		return 0;
 	}
 
 }

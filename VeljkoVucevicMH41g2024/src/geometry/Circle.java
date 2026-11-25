@@ -1,9 +1,8 @@
 package geometry;
 
-public class Circle {
+public class Circle extends Shape {
 	protected Point center;
 	protected int radius;
-	private boolean selected;
 
 	public Circle() {
 
@@ -23,12 +22,25 @@ public class Circle {
 		return radius * radius * Math.PI;
 	}
 
+	@Override
+	public void moveTo(int x, int y) {
+		center.moveTo(x,  y);
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		center.moveBy(byX,  byY);
+		
+	}
+	
+	@Override
 	public boolean contains(int x, int y) {
 		return center.distance(new Point(x, y)) <= radius;
 	}
 
 	public boolean contains(Point click) {
-		return contains (click.getX(), click.getY())
+		return contains (click.getX(), click.getY());
 	}
 
 	public double circumference() {
@@ -51,12 +63,19 @@ public class Circle {
 		this.radius = radius;
 	}
 
-	public boolean isSelected() {
-		return selected;
+	@Override
+	public int compareTo(Shape o) {
+		if(o  instanceof Circle) {
+			Circle temp = (Circle) o;
+			return (int) (area() - temp.area());
+		}
+		return 0;
 	}
 
-	public void setSelected(boolean selected) {
-		this.selected = selected;
+	@Override
+	public boolean containts(int x, int y) {
+		// TODO Auto-generated method stub
+		return false;
 	}
 
 }

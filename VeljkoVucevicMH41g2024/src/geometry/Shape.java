@@ -1,6 +1,7 @@
 package geometry;
 
-public abstract class Shape {
+//interfejs Comparable se koristi za sortiranje i dostupna je  (ne treba je praviti)
+public abstract class Shape implements Moveable, Comparable<Shape>{
 	
 	protected boolean selected;
 	
@@ -11,6 +12,9 @@ public abstract class Shape {
 	public Shape(boolean selected) {
 		this.selected = selected;
 	}
+	
+	public abstract boolean containts(int x, int y);
+	
 
 	public boolean isSelected() {
 		return selected;

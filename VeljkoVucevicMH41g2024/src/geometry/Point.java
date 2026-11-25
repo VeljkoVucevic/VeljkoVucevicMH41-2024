@@ -1,10 +1,9 @@
 package geometry;
 
-public class Point {
+public class Point extends Shape {
 
 	private int x;
 	private int y;
-	private boolean selected;
 
 	// implicitno podrazumevani konstruktor
 	// Ukoliko ne postoje drugi konstruktori, ne mora eksplicitno da se navodi
@@ -34,8 +33,24 @@ public class Point {
 		return Math.sqrt(dx * dx + dy * dy);
 	}
 
+	@Override
+	public void moveTo(int x, int y) {
+		this.x = x;
+		this.y = y;
+		
+	}
+
+	@Override
+	public void moveBy(int byX, int byY) {
+		x += byX;
+		y += byY;
+		
+	}
+	
+	
+	@Override
 	public boolean contains(int x, int y) {
-		return distance(new Point(x,y)) <= 2
+		return distance(new Point(x,y)) <= 2;
 	}
 
 	@Override
@@ -44,6 +59,15 @@ public class Point {
 		return "(" + x + "," + y + ")";
 	}
 
+	@Override
+	public int compareTo(Shape o) {
+		if(o instanceof Point) {
+			Point temp = (Point) o; //kastovanje
+			return (int) (distance(new Point(0,0)) - temp.distance(new Point(0,0))); //kastujemo jer inace vraca double, mi ga pretvaramo u int
+		}
+		return 0;
+	}
+	
 	@Override
 	public boolean equals(Object o) {
 		if (o instanceof Point) {
@@ -64,10 +88,6 @@ public class Point {
 		return y;
 	}
 
-	public boolean isSelected() {
-		return selected;
-	}
-
 	// set metode
 
 	public void setX(int x) {
@@ -77,9 +97,5 @@ public class Point {
 
 	public void setY(int y) {
 		this.y = y;
-	}
-
-	public void setSelected(boolean selected) {
-		this.selected = selected;
 	}
 }
