@@ -124,21 +124,76 @@ public class Testing {
 		points.add(p4);
 		points.add(p3);
 		
-		System.out.println("Nesortirana lista tacaka: ");
-		for(Point p: points) {
-			System.out.println(p);
-		}
-
-		Collections.sort(points);
-		System.out.println("Sorirana lista tacaka: ");
-		for(Point p: points) {
-			System.out.println(p);
-		}
+//		System.out.println("Nesortirana lista tacaka: ");
+	//	for(Point p: points) {
+		//	System.out.println(p);
+		//}
+//
+	//	Collections.sort(points);
+		//System.out.println("Sorirana lista tacaka: ");
+		//for(Point p: points) {
+			//System.out.println(p);
+		//}
 		// doovde ne treba
 		
 		Donut d2 = new Donut();
 		Donut d3 = new Donut(new Point(50,50),60,30);
 		
 		d3.compareTo(d2);
+		
+		//VEZBE 8
+		
+		//1. zadatak
+		
+//		int[] brojevi = new int[5];
+//		brojevi[0] = 4;
+//		brojevi[1] = 5;
+		
+//		int[] brojevi = {4,5,6,7,8};
+//		int i = brojevi.length-1;
+//		for(; i >= 0; i--)
+//		{
+//			System.out.println(brojevi[i]);
+//		}
+		
+		//promena vrednosti
+		//niz[i] = neka_vrednost
+		
+		
+// 2. zadatak
+		//Niz od 10 brojeva, svaki element pomnoziti sa 5 i rezultat postaviti kao novu vrednost tog elementa u nizu
+		int[] niz = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+		int i = 0;
+		for(; i<niz.length; i++)
+		{
+			niz[i] *= 5;
+			System.out.println(niz[i]);
+		}
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
+		
 	}
 }

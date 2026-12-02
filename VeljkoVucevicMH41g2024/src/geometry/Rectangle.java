@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Rectangle extends Shape{
 
 	private Point upperLeft;
@@ -27,6 +29,11 @@ public class Rectangle extends Shape{
 
 	public int circuference() {
 		return 2 * height + 2 * width;
+	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawRect(upperLeft.getX(), upperLeft.getY(), width, height);
 	}
 	
 	@Override

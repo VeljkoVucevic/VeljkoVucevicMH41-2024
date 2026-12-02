@@ -1,5 +1,7 @@
 package geometry;
 
+import java.awt.Graphics;
+
 public class Donut extends Circle {
 
 	private int innerRadius;
@@ -17,6 +19,12 @@ public class Donut extends Circle {
 		this(center, radius, innerRadius);
 		this.selected = selected;
 	}
+	
+	@Override
+	public void draw(Graphics g) {
+		g.drawOval(center.getX()-innerRadius, center.getY()-innerRadius, innerRadius*2, innerRadius*2);
+	}
+	
 	
 	@Override
 	public double area() {
